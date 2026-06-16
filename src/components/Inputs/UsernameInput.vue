@@ -1,20 +1,42 @@
 <script setup lang="ts">
-const name = defineModel<string>()
+import { useId } from 'vue'
+
+defineOptions({ inheritAttrs: false })
+
+const props = withDefaults(defineProps<{
+  id?: string
+  label?: string
+  name?: string
+  placeholder?: string
+  autocomplete?: string
+}>(), {
+  label: 'Ваше имя',
+  name: 'name',
+  placeholder: 'Ваше имя',
+  autocomplete: 'name',
+})
+
+const username = defineModel<string>()
+const fallbackId = useId()
 </script>
 
 <template>
   <div class="w-full relative">
-    <!-- Иконка -->
     <div
+      aria-hidden="true"
       class="i-mdi:account text-xl text-gray-400 transition-colors duration-300 left-4 top-1/2 absolute peer-focus:text-accent -translate-y-1/2"
     />
 
-    <!-- Инпут -->
+    <label :for="props.id || fallbackId" class="sr-only">{{ props.label }}</label>
     <input
-      v-model="name"
+      :id="props.id || fallbackId"
+      v-model="username"
+      v-bind="$attrs"
+      :name="props.name"
+      :autocomplete="props.autocomplete"
+      :placeholder="props.placeholder"
       type="text"
-      placeholder="Ваше имя"
-      class="peer text-lg text-textColor py-3 pl-12 pr-4 border border-concrete rounded-lg w-full transition-all duration-300 focus:outline-none hover:border-main focus:ring-2 focus:ring-main hover:shadow-md"
+      class="peer text-lg text-textColor py-3 pl-12 pr-4 border border-concrete rounded-lg w-full transition-[border-color,box-shadow] duration-300 focus:outline-none hover:border-main focus-visible:ring-2 focus-visible:ring-main hover:shadow-md"
     >
   </div>
 </template>

@@ -126,7 +126,7 @@ useSchemaOrg([
       'name': 'MG Бетон',
       'logo': {
         '@type': 'ImageObject',
-        'url': 'https://mg-beton.kz/logo.png',
+        'url': 'https://mg-beton.kz/logo.webp',
       },
     },
     mainEntityOfPage: canonicalUrl.value,

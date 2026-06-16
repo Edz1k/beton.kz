@@ -2,14 +2,8 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useTelegram } from '~/composables/useTelegramApi'
 
-declare global {
-  interface Window {
-    gtag: (...args: any[]) => void
-  }
-}
-
 function trackLeadEvent() {
-  if (typeof window.gtag === 'function') {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     window.gtag('event', 'submit_form', {
       event_category: 'lead',
       event_label: 'Форма заявки',
@@ -22,9 +16,12 @@ const { sendMessage } = useTelegram()
 const isOpen = ref(false)
 const name = ref('')
 const phone = ref('')
+const isSending = ref(false)
+const errorMessage = ref('')
 
 function openModal() {
   isOpen.value = true
+  errorMessage.value = ''
   document.body.style.overflow = 'hidden'
 }
 
@@ -47,12 +44,24 @@ onUnmounted(() => {
   document.body.style.overflow = ''
 })
 
-function handleSend() {
-  if (!name.value.trim() || !phone.value.trim())
+async function handleSend() {
+  errorMessage.value = ''
+
+  if (!name.value.trim() || !phone.value.trim()) {
+    errorMessage.value = 'Заполните имя и телефон.'
     return
+  }
 
   const message = `📝 Заявка\n👤 Имя: ${name.value}\n📞 Телефон: ${phone.value}`
-  sendMessage(message)
+  isSending.value = true
+
+  const sent = await sendMessage(message)
+  isSending.value = false
+
+  if (!sent) {
+    errorMessage.value = 'Не удалось отправить заявку. Позвоните нам или попробуйте ещё раз.'
+    return
+  }
 
   trackLeadEvent()
 
@@ -64,7 +73,8 @@ function handleSend() {
 
 <template>
   <button
-    class="text-white px-6 py-3 rounded-lg bg-main w-full shadow-md transition-all hover:opacity-90"
+    class="text-white px-6 py-3 rounded-lg bg-main w-full shadow-md transition-opacity focus:outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2"
+    type="button"
     @click="openModal"
   >
     Оставить заявку
@@ -91,32 +101,43 @@ function handleSend() {
           class="p-6 rounded-xl bg-white max-w-md w-full shadow-xl relative"
           role="document"
         >
-          <button
-            class="text-2xl text-gray-400 transition right-3 top-3 absolute hover:text-red-500"
-            aria-label="Закрыть окно"
-            @click="closeModal"
-          >
-            &times;
-          </button>
+          <form class="space-y-4" @submit.prevent="handleSend">
+            <button
+              class="text-2xl text-gray-400 transition-colors right-3 top-3 absolute hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
+              type="button"
+              aria-label="Закрыть окно"
+              @click="closeModal"
+            >
+              &times;
+            </button>
 
-          <h2
-            id="modal-title"
-            class="text-xl text-textColor font-semibold mb-4 text-center"
-          >
-            Оставьте заявку
-          </h2>
+            <h2
+              id="modal-title"
+              class="text-xl text-textColor font-semibold mb-4 text-center"
+            >
+              Оставьте заявку
+            </h2>
 
-          <div class="space-y-4">
-            <UsernameInput v-model="name" aria-label="Имя" />
-            <PhoneInput v-model="phone" aria-label="Телефон" />
-          </div>
+            <UsernameInput v-model="name" label="Имя" required />
+            <PhoneInput v-model="phone" label="Телефон" required />
 
-          <button
-            class="text-white font-semibold mt-6 py-3 rounded-lg bg-main w-full transition-all hover:opacity-90"
-            @click="handleSend"
-          >
-            Отправить
-          </button>
+            <p
+              v-if="errorMessage"
+              class="text-sm text-attention"
+              role="status"
+              aria-live="polite"
+            >
+              {{ errorMessage }}
+            </p>
+
+            <button
+              class="text-white font-semibold mt-2 py-3 rounded-lg bg-main w-full transition-opacity focus:outline-none disabled:opacity-60 hover:opacity-90 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2"
+              type="submit"
+              :disabled="isSending"
+            >
+              {{ isSending ? 'Отправляем…' : 'Отправить' }}
+            </button>
+          </form>
         </div>
       </div>
     </Transition>

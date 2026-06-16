@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
-import { ref } from 'vue'
+import { shallowRef } from 'vue'
 
 import Floor from './TabsVariants/Floor.vue'
 import Variant1 from './TabsVariants/Variant1.vue'
@@ -10,7 +10,7 @@ import Variant4 from './TabsVariants/Variant4.vue'
 
 const tabs = ['Вариант 1', 'Вариант 2', 'Вариант 3', 'Вариант 4', 'Напольное покрытие'] as const
 type TabKey = typeof tabs[number]
-const activeTab = ref<TabKey>('Вариант 1')
+const activeTab = shallowRef<TabKey>('Вариант 1')
 
 const components: Record<TabKey, Component> = {
   'Вариант 1': Variant1,
@@ -40,7 +40,7 @@ const components: Record<TabKey, Component> = {
           <button
             v-for="tab in tabs"
             :key="tab"
-            class="px-4 py-2 rounded transition-all duration-300"
+            class="px-4 py-2 rounded transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
             :class="[
               activeTab === tab
                 ? 'bg-main text-white shadow font-medium'

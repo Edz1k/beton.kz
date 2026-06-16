@@ -4,43 +4,47 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
-  <!-- Yandex.Metrika counter -->
-  <script type="text/javascript">
-    ;(function (m, e, t, r, i, k, a) {
-      m[i] =
-        m[i] ||
-        function () {
-          ;(m[i].a = m[i].a || []).push(arguments)
-        }
-      m[i].l = 1 * new Date()
-      for (var j = 0; j < document.scripts.length; j++) {
-        if (document.scripts[j].src === r) {
-          return
-        }
-      }
-      ;(k = e.createElement(t)),
-        (a = e.getElementsByTagName(t)[0]),
-        (k.async = 1),
-        (k.src = r),
-        a.parentNode.insertBefore(k, a)
-    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym')
-
-    ym(103401555, 'init', {
-      clickmap: true,
-      trackLinks: true,
-      accurateTrackBounce: true,
-      webvisor: true,
-    })
-  </script>
-  <noscript
-    ><div><img src="https://mc.yandex.ru/watch/103401555" style="position: absolute; left: -9999px" alt="" /></div
-  ></noscript>
-  <!-- /Yandex.Metrika counter -->
   <body class="font-sans bg-backGr">
     <div id="app"></div>
     <noscript>
       <div>Пожалуйста, включите JavaScript для работы сайта.</div>
     </noscript>
+    <script>
+      ;(function () {
+        if (location.hostname !== 'mg-beton.kz') return
+
+        window.ym =
+          window.ym ||
+          function () {
+            ;(window.ym.a = window.ym.a || []).push(arguments)
+          }
+        window.ym.l = 1 * new Date()
+
+        function loadMetrika() {
+          var script = document.createElement('script')
+          script.async = true
+          script.src = 'https://mc.yandex.ru/metrika/tag.js'
+          document.head.appendChild(script)
+
+          ym(103401555, 'init', {
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true,
+            webvisor: true,
+          })
+        }
+
+        if ('requestIdleCallback' in window) requestIdleCallback(loadMetrika, { timeout: 3500 })
+        else
+          window.addEventListener(
+            'load',
+            function () {
+              setTimeout(loadMetrika, 1800)
+            },
+            { once: true },
+          )
+      })()
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

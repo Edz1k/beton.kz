@@ -27,6 +27,9 @@ export default defineConfig(({ command }) => ({
       })
     },
   },
+  build: {
+    target: 'es2022',
+  },
   plugins: [
     command === 'serve' ? vueDevTools() : undefined,
     VueMacros({
