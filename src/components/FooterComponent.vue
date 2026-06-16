@@ -3,7 +3,7 @@
     <div class="mx-auto px-4 gap-10 grid container md:grid-cols-4">
       <!-- Логотип и описание -->
       <div class="space-y-4">
-        <img src="/logo.png" alt="MG Beton Logo" class="w-32" loading="lazy">
+        <img src="/logo.webp" alt="MG Beton Logo" width="160" height="160" class="w-32" loading="lazy">
         <p class="text-sm leading-relaxed">
           ТОО «MG Бетон» — ваш надёжный поставщик бетона и строительных смесей по всему Казахстану. Качество, надёжность и соблюдение сроков.
         </p>
@@ -80,10 +80,10 @@
       </p>
       <div class="text-xl text-gray-600 flex gap-4">
         <a href="https://wa.me/77751442023" target="_blank" rel="noopener" aria-label="WhatsApp">
-          <div class="i-mdi:whatsapp transition duration-200 hover:text-green-500" />
+          <div class="i-mdi:whatsapp transition-colors duration-200 hover:text-green-500" aria-hidden="true" />
         </a>
         <a href="https://www.instagram.com/mg_betonalmaty?utm_source=ig_web_button_share_sheet&igsh=MWo3aWt3ZmxkcnNvbQ==" target="_blank" rel="noopener" aria-label="Instagram">
-          <div class="i-mdi:instagram transition duration-200 hover:text-pink-500" />
+          <div class="i-mdi:instagram transition-colors duration-200 hover:text-pink-500" aria-hidden="true" />
         </a>
       </div>
     </div>

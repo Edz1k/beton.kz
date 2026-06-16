@@ -32,15 +32,13 @@ function trackCallClick(event?: MouseEvent) {
 
 <template>
   <div class="bottom-4 left-4 fixed z-50">
-    <!-- Плавающая кнопка -->
-    <div class="p-4 rounded-full bg-blue-500 shadow-lg transition-all duration-300 relative hover:shadow-xl">
-      <a
-        href="tel:+77751442023"
-        aria-label="Позвонить MG Бетон"
-        @click="trackCallClick"
-      >
-        <div class="i-mdi:phone text-3xl text-white" />
-      </a>
-    </div>
+    <a
+      href="tel:+77751442023"
+      class="p-4 rounded-full bg-blue-500 flex shadow-lg transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2 hover:shadow-xl"
+      aria-label="Позвонить MG Бетон"
+      @click="trackCallClick"
+    >
+      <div class="i-mdi:phone text-3xl text-white" aria-hidden="true" />
+    </a>
   </div>
 </template>

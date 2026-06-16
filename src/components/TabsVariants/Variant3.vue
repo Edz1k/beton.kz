@@ -6,18 +6,27 @@ const b = ref<number | null>(null)
 const c = ref<number | null>(null)
 const d = ref<number | null>(null)
 
+function isPositiveNumber(value: number | null): value is number {
+  return typeof value === 'number' && value > 0
+}
+
 const volume = computed(() => {
-  if (a.value && b.value && c.value && d.value) {
-    const dMeters = d.value / 100
-    const cMeters = c.value / 100
-    const totalLength
-      = 2 * a.value // внешние продольные
-        + 3 * b.value // поперечные
-        + (a.value - 2 * dMeters) // внутренняя продольная
-    const result = totalLength * cMeters * dMeters
-    return result.toFixed(2)
-  }
-  return '0'
+  const lengthA = a.value
+  const lengthB = b.value
+  const heightC = c.value
+  const widthD = d.value
+
+  if (!isPositiveNumber(lengthA) || !isPositiveNumber(lengthB) || !isPositiveNumber(heightC) || !isPositiveNumber(widthD))
+    return '0'
+
+  const dMeters = widthD / 100
+  const cMeters = heightC / 100
+  const totalLength
+    = 2 * lengthA // внешние продольные
+      + 3 * lengthB // поперечные
+      + (lengthA - 2 * dMeters) // внутренняя продольная
+  const result = totalLength * cMeters * dMeters
+  return result.toFixed(2)
 })
 </script>
 
@@ -32,23 +41,47 @@ const volume = computed(() => {
         <div class="gap-4 grid">
           <input
             v-model.number="a"
+            type="number"
+            name="foundation-variant-3-length-a"
+            aria-label="Длина ленты A в метрах"
+            min="0"
+            step="0.01"
+            inputmode="decimal"
             placeholder="Длина ленты A (м)"
-            class="p-3 border rounded-md shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-main"
+            class="p-3 border rounded-md shadow-sm transition-[border-color,box-shadow] focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
           >
           <input
             v-model.number="b"
+            type="number"
+            name="foundation-variant-3-length-b"
+            aria-label="Длина ленты B в метрах"
+            min="0"
+            step="0.01"
+            inputmode="decimal"
             placeholder="Длина ленты B (м)"
-            class="p-3 border rounded-md shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-main"
+            class="p-3 border rounded-md shadow-sm transition-[border-color,box-shadow] focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
           >
           <input
             v-model.number="c"
+            type="number"
+            name="foundation-variant-3-height-c"
+            aria-label="Высота ленты C в сантиметрах"
+            min="0"
+            step="1"
+            inputmode="decimal"
             placeholder="Высота ленты C (см)"
-            class="p-3 border rounded-md shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-main"
+            class="p-3 border rounded-md shadow-sm transition-[border-color,box-shadow] focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
           >
           <input
             v-model.number="d"
+            type="number"
+            name="foundation-variant-3-width-d"
+            aria-label="Ширина ленты D в сантиметрах"
+            min="0"
+            step="1"
+            inputmode="decimal"
             placeholder="Ширина ленты D (см)"
-            class="p-3 border rounded-md shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-main"
+            class="p-3 border rounded-md shadow-sm transition-[border-color,box-shadow] focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
           >
         </div>
         <p class="text-lg text-gray-900 font-semibold">
@@ -61,6 +94,9 @@ const volume = computed(() => {
         <img
           src="https://optim.tildacdn.pro/tild3065-6337-4537-a532-646238616236/-/resize/720x/-/format/webp/3.jpg.webp"
           alt="Ленточный фундамент"
+          width="720"
+          height="480"
+          loading="lazy"
           class="h-full max-w-full object-cover"
         >
       </div>

@@ -76,7 +76,7 @@ onBeforeUnmount(() => {
     :is="tag"
     ref="root"
     :style="style"
-    class="transition-all ease-out"
+    class="transition-[opacity,transform] ease-out motion-reduce:transform-none motion-reduce:transition-none"
   >
     <slot />
   </component>

@@ -45,9 +45,9 @@ const pageDescription = computed(() =>
 
 const pageImage = computed(() => {
   if (!articles.length)
-    return 'https://mg-beton.kz/logo.png'
+    return 'https://mg-beton.kz/logo.webp'
 
-  return getArticlePreviewImage(articles[0]) || 'https://mg-beton.kz/logo.png'
+  return getArticlePreviewImage(articles[0]) || 'https://mg-beton.kz/logo.webp'
 })
 
 useHead({

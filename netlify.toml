@@ -2,8 +2,16 @@
 publish = "dist"
 command = "pnpm run build"
 
+[functions]
+directory = "netlify/functions"
+
 [build.environment]
 NODE_VERSION = "23"
+
+[[redirects]]
+from = "/api/send-lead"
+to = "/.netlify/functions/send-lead"
+status = 200
 
 [[redirects]]
 from = "/*"

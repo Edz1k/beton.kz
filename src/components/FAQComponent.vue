@@ -16,7 +16,7 @@ const props = withDefaults(
   },
 )
 
-const open = ref<number | null>(null)
+const open = ref<string | null>(null)
 </script>
 
 <template>
@@ -29,18 +29,25 @@ const open = ref<number | null>(null)
       <dl class="mx-auto max-w-3xl divide-gray-200 divide-y">
         <div
           v-for="(faq, index) in props.faqs"
-          :key="index"
-          class="py-5 cursor-pointer"
-          @click="open = open === index ? null : index"
+          :key="faq.question"
+          class="py-5"
         >
-          <dt class="text-lg font-medium flex items-center justify-between">
-            <span>{{ faq.question }}</span>
-            <span class="text-xl text-main">
-              {{ open === index ? '−' : '+' }}
-            </span>
+          <dt>
+            <button
+              class="text-lg font-medium text-left flex gap-4 w-full transition-colors items-center justify-between hover:text-main focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
+              type="button"
+              :aria-expanded="open === faq.question"
+              :aria-controls="`faq-${index}`"
+              @click="open = open === faq.question ? null : faq.question"
+            >
+              <span>{{ faq.question }}</span>
+              <span class="text-xl text-main" aria-hidden="true">
+                {{ open === faq.question ? '−' : '+' }}
+              </span>
+            </button>
           </dt>
           <transition name="fade">
-            <dd v-if="open === index" class="text-gray-600 mt-3">
+            <dd v-if="open === faq.question" :id="`faq-${index}`" class="text-gray-600 mt-3">
               {{ faq.answer }}
             </dd>
           </transition>
@@ -53,7 +60,7 @@ const open = ref<number | null>(null)
 <style scoped>
 .fade-enter-active,
 .fade-leave-active {
-  transition: all 0.3s ease;
+  transition: opacity 0.3s ease;
 }
 .fade-enter-from,
 .fade-leave-to {

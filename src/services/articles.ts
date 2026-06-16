@@ -87,6 +87,10 @@ function createDirectusUrl(path: string) {
   return new URL(path, DIRECTUS_URL)
 }
 
+function shouldFallbackOnDirectusError() {
+  return import.meta.env.SSR
+}
+
 function stripHtml(value?: string | null) {
   return value
     ?.replace(/<[^>]*>/g, ' ')
@@ -197,10 +201,24 @@ export async function fetchArticles(): Promise<Article[]> {
     '*,images.id,images.articles_id,images.directus_files_id',
   )
 
-  const response = await fetch(url.toString())
+  let response: Response
 
-  if (!response.ok)
+  try {
+    response = await fetch(url.toString())
+  }
+  catch (error) {
+    if (shouldFallbackOnDirectusError())
+      return []
+
+    throw error
+  }
+
+  if (!response.ok) {
+    if (shouldFallbackOnDirectusError())
+      return []
+
     throw new Error(`Failed to fetch articles: ${response.status}`)
+  }
 
   const json = await response.json() as DirectusResponse<Article[]>
   return json.data
@@ -217,10 +235,24 @@ export async function fetchArticlesByCategory(category: string): Promise<Article
     '*,images.id,images.articles_id,images.directus_files_id',
   )
 
-  const response = await fetch(url.toString())
+  let response: Response
 
-  if (!response.ok)
+  try {
+    response = await fetch(url.toString())
+  }
+  catch (error) {
+    if (shouldFallbackOnDirectusError())
+      return []
+
+    throw error
+  }
+
+  if (!response.ok) {
+    if (shouldFallbackOnDirectusError())
+      return []
+
     throw new Error(`Failed to fetch articles by category: ${response.status}`)
+  }
 
   const json = await response.json() as DirectusResponse<Article[]>
   return json.data
@@ -237,10 +269,24 @@ export async function fetchArticleBySlug(slug: string): Promise<Article | null> 
     '*,images.id,images.articles_id,images.directus_files_id',
   )
 
-  const response = await fetch(url.toString())
+  let response: Response
 
-  if (!response.ok)
+  try {
+    response = await fetch(url.toString())
+  }
+  catch (error) {
+    if (shouldFallbackOnDirectusError())
+      return null
+
+    throw error
+  }
+
+  if (!response.ok) {
+    if (shouldFallbackOnDirectusError())
+      return null
+
     throw new Error(`Failed to fetch article: ${response.status}`)
+  }
 
   const json = await response.json() as DirectusResponse<Article[]>
   return json.data[0] ?? null

@@ -1,7 +1,7 @@
 <template>
   <div
     class="flex min-h-[80vh] items-center justify-center relative bg-cover bg-center bg-no-repeat"
-    style="background-image: url('/ready.webp');"
+    style="background-image: url('/ready-960.webp');"
   >
     <div class="bg-black/60 inset-0 absolute z-0" aria-hidden="true" />
 
@@ -14,15 +14,15 @@
       </p>
 
       <div class="flex flex-col gap-4 w-full items-center justify-center sm:flex-row">
-        <div class="w-1/2">
+        <div class="w-full sm:w-1/2">
           <a
             href="tel:+77751442023"
-            class="text-white font-medium px-6 py-3 rounded-lg bg-yellow-500 inline-flex gap-2 w-full shadow transition-all duration-300 items-center justify-center hover:bg-yellow-600"
+            class="text-white font-medium px-6 py-3 rounded-lg bg-yellow-500 inline-flex gap-2 w-full shadow transition-colors duration-300 items-center justify-center focus:outline-none hover:bg-yellow-600 focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
           >
             Позвонить
           </a>
         </div>
-        <div class="w-1/2">
+        <div class="w-full sm:w-1/2">
           <RequestModal />
         </div>
       </div>

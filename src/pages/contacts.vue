@@ -41,7 +41,7 @@ useSchemaOrg([
     url: 'https://mg-beton.kz',
     telephone: '+77751442023',
     email: 'megabeton@mail.ru',
-    image: 'https://mg-beton.kz/logo.png',
+    image: 'https://mg-beton.kz/logo.webp',
     address: {
       streetAddress: 'ул. Казыбаева, 262',
       addressLocality: 'Алматы',

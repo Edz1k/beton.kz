@@ -8,7 +8,7 @@ import {
   defineWebSite,
   useSchemaOrg,
 } from '@vueuse/schema-org'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { concreteGrades } from '~/data/concrete-grades'
 
 defineOptions({
@@ -16,19 +16,40 @@ defineOptions({
 })
 
 useHead({
+  link: [
+    {
+      rel: 'preload',
+      as: 'image',
+      href: '/background-960.webp',
+      fetchpriority: 'high',
+    },
+  ],
   script: [
     {
-      async: true,
-      src: 'https://www.googletagmanager.com/gtag/js?id=G-EK35CW4WFV',
-    },
-    {
       innerHTML: `
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function(){ dataLayer.push(arguments); };
+        (function () {
+          if (location.hostname !== 'mg-beton.kz')
+            return;
 
-        gtag('js', new Date());
-        gtag('config', 'G-EK35CW4WFV', { page_path: window.location.pathname });
-        gtag('config', 'AW-17169847962');
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function(){ dataLayer.push(arguments); };
+
+          function loadGtag() {
+            var script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-EK35CW4WFV';
+            document.head.appendChild(script);
+
+            gtag('js', new Date());
+            gtag('config', 'G-EK35CW4WFV', { page_path: window.location.pathname });
+            gtag('config', 'AW-17169847962');
+          }
+
+          if ('requestIdleCallback' in window)
+            requestIdleCallback(loadGtag, { timeout: 3000 });
+          else
+            window.addEventListener('load', function () { setTimeout(loadGtag, 1500); }, { once: true });
+        })();
       `,
       type: 'text/javascript',
     },
@@ -79,7 +100,7 @@ useSchemaOrg([
   defineLocalBusiness({
     name: 'MG Бетон',
     url: 'https://mg-beton.kz',
-    image: 'https://mg-beton.kz/logo.png',
+    image: 'https://mg-beton.kz/logo.webp',
     telephone: '+77751442023',
     email: 'megabeton@mail.ru',
     description: 'Производство и доставка бетона по Алматы. Марки бетона от М150 до М400, расчет стоимости, подбор смеси под объект.',
@@ -123,21 +144,6 @@ defineQuestion({
   })),
 })
 
-const heroVisible = ref(false)
-const scrollY = ref(0)
-
-function handleScroll() {
-  scrollY.value = window.scrollY
-}
-
-const heroBgStyle = computed(() => {
-  const y = scrollY.value * -0.08
-
-  return {
-    transform: `translate3d(0, ${y}px, 0) scale(1.05)`,
-  }
-})
-
 const gradeLinks = computed(() => [
   {
     title: 'Бетон М150',
@@ -170,19 +176,6 @@ const gradeLinks = computed(() => [
     text: 'Для сложных и ответственных строительных задач.',
   },
 ])
-
-onMounted(() => {
-  requestAnimationFrame(() => {
-    heroVisible.value = true
-  })
-
-  handleScroll()
-  window.addEventListener('scroll', handleScroll, { passive: true })
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
 </script>
 
 <template>
@@ -190,14 +183,15 @@ onBeforeUnmount(() => {
     id="hero"
     class="bg-neutral-950 flex min-h-screen items-center relative overflow-hidden"
   >
-    <div
-      class="scale-105 inset-0 absolute bg-cover bg-center"
-      :style="{
-        ...heroBgStyle,
-        backgroundImage: `url('/background.webp')`,
-      }"
+    <img
+      src="/background-960.webp"
+      alt=""
+      width="960"
+      height="540"
+      fetchpriority="high"
+      class="h-full w-full scale-105 inset-0 absolute object-cover"
       aria-hidden="true"
-    />
+    >
 
     <div
       class="bg-black/60 inset-0 absolute"
@@ -208,33 +202,25 @@ onBeforeUnmount(() => {
       <div class="py-12 flex min-h-[70vh] items-center">
         <div class="text-white w-full md:w-1/2">
           <div class="space-y-6">
-            <div
-              class="transition-all duration-700 ease-out"
-              :class="heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'"
-            >
+            <div>
               <p class="text-sm px-4 py-2 border border-white/20 rounded-full bg-white/10 inline-flex items-center backdrop-blur-sm">
                 Бетон с доставкой по Алматы
               </p>
             </div>
 
             <h1
-              class="text-4xl leading-tight font-bold transition-all duration-700 delay-100 ease-out md:text-6xl sm:text-5xl"
-              :class="heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'"
+              class="text-4xl leading-tight font-bold md:text-6xl sm:text-5xl"
             >
               Купить бетон в Алматы с доставкой от 15 000 ₸ за м³
             </h1>
 
             <p
-              class="text-base text-white/85 max-w-2xl transition-all duration-700 delay-200 ease-out sm:text-lg"
-              :class="heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'"
+              class="text-base text-white/85 max-w-2xl sm:text-lg"
             >
               MG Бетон предлагает популярные марки бетона от М150 до М400 с расчетом стоимости, подбором смеси под объект и доставкой по Алматы и области.
             </p>
 
-            <div
-              class="transition-all duration-700 delay-300 ease-out"
-              :class="heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'"
-            >
+            <div>
               <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
                 <div class="">
                   <RequestModal />
@@ -242,7 +228,7 @@ onBeforeUnmount(() => {
 
                 <a
                   href="tel:+77751442023"
-                  class="text-white font-medium px-6 py-3 border border-white/20 rounded-xl bg-white/10 inline-flex transition-all duration-300 items-center justify-center backdrop-blur-sm hover:bg-white/15 hover:-translate-y-0.5"
+                  class="text-white font-medium px-6 py-3 border border-white/20 rounded-xl bg-white/10 inline-flex transition-[background-color,transform] duration-300 items-center justify-center backdrop-blur-sm focus:outline-none hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white hover:-translate-y-0.5"
                 >
                   Рассчитать стоимость
                 </a>
@@ -251,22 +237,21 @@ onBeforeUnmount(() => {
 
             <div
               class="text-sm text-white/85 pt-2 gap-3 grid sm:grid-cols-2"
-              :class="heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'"
             >
               <div class="flex gap-2 items-center">
-                <div class="i-mdi:check-circle-outline text-green-400 h-5 w-5" />
+                <div class="i-mdi:check-circle-outline text-green-400 h-5 w-5" aria-hidden="true" />
                 Подбор марки под задачу
               </div>
               <div class="flex gap-2 items-center">
-                <div class="i-mdi:truck-fast-outline text-orange-400 h-5 w-5" />
+                <div class="i-mdi:truck-fast-outline text-orange-400 h-5 w-5" aria-hidden="true" />
                 Доставка на объект
               </div>
               <div class="flex gap-2 items-center">
-                <div class="i-mdi:file-document-check-outline text-blue-400 h-5 w-5" />
+                <div class="i-mdi:file-document-check-outline text-blue-400 h-5 w-5" aria-hidden="true" />
                 Паспорт качества
               </div>
               <div class="flex gap-2 items-center">
-                <div class="i-mdi:cash-fast text-yellow-300 h-5 w-5" />
+                <div class="i-mdi:cash-fast text-yellow-300 h-5 w-5" aria-hidden="true" />
                 Быстрый расчет цены
               </div>
             </div>
@@ -308,7 +293,7 @@ onBeforeUnmount(() => {
           :distance="24"
           :duration="650"
         >
-          <div class="rounded-2xl h-full transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+          <div class="rounded-2xl h-full transition-[box-shadow,transform] duration-300 hover:shadow-xl hover:-translate-y-1">
             <ConcreteGradeCard
               :grade="grade.grade"
               :description="grade.strengthClass"
@@ -374,7 +359,7 @@ onBeforeUnmount(() => {
           v-for="item in gradeLinks"
           :key="item.to"
           :to="item.to"
-          class="group p-5 border border-black/10 rounded-2xl bg-white transition hover:border-black/20 hover:shadow-sm hover:-translate-y-0.5"
+          class="group p-5 border border-black/10 rounded-2xl bg-white transition-[border-color,box-shadow,transform] hover:border-black/20 hover:shadow-sm hover:-translate-y-0.5"
         >
           <div class="flex gap-3 items-start justify-between">
             <div>
@@ -386,8 +371,8 @@ onBeforeUnmount(() => {
               </p>
             </div>
 
-            <div class="text-black rounded-2xl bg-gray-100 flex shrink-0 h-11 w-11 transition items-center justify-center group-hover:text-orange-600 group-hover:bg-orange-50">
-              <div class="i-mdi:arrow-top-right h-5 w-5" />
+            <div class="text-black rounded-2xl bg-gray-100 flex shrink-0 h-11 w-11 transition-colors items-center justify-center group-hover:text-orange-600 group-hover:bg-orange-50">
+              <div class="i-mdi:arrow-top-right h-5 w-5" aria-hidden="true" />
             </div>
           </div>
         </RouterLink>

@@ -51,12 +51,14 @@ const descriptionText = computed(() => {
   <component
     :is="to ? 'RouterLink' : 'div'"
     :to="to"
-    class="group rounded-2xl bg-white block shadow-md transition overflow-hidden hover:shadow-xl hover:-translate-y-1"
+    class="group rounded-2xl bg-white block shadow-md transition-[box-shadow,transform] overflow-hidden hover:shadow-xl hover:-translate-y-1"
     :title="cardTitle"
   >
     <img
       :src="image"
       :alt="cardAlt"
+      width="1536"
+      height="1024"
       class="h-56 w-full transition duration-500 object-cover group-hover:scale-[1.03]"
       loading="lazy"
     >
@@ -84,7 +86,7 @@ const descriptionText = computed(() => {
 
         <span
           v-if="to"
-          class="text-sm text-gray-900 font-medium inline-flex transition items-center group-hover:translate-x-1"
+          class="text-sm text-gray-900 font-medium inline-flex transition-transform items-center group-hover:translate-x-1"
         >
           Подробнее →
         </span>

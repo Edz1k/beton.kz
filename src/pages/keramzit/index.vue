@@ -17,16 +17,29 @@ defineOptions({
 useHead({
   script: [
     {
-      async: true,
-      src: 'https://www.googletagmanager.com/gtag/js?id=AW-17169847962',
-    },
-    {
       innerHTML: `
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function(){ dataLayer.push(arguments); };
+        (function () {
+          if (location.hostname !== 'mg-beton.kz')
+            return;
 
-        gtag('js', new Date());
-        gtag('config', 'AW-17169847962', { page_path: window.location.pathname });
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
+
+          function loadGtag() {
+            var script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17169847962';
+            document.head.appendChild(script);
+
+            gtag('js', new Date());
+            gtag('config', 'AW-17169847962', { page_path: window.location.pathname });
+          }
+
+          if ('requestIdleCallback' in window)
+            requestIdleCallback(loadGtag, { timeout: 3000 });
+          else
+            window.addEventListener('load', function () { setTimeout(loadGtag, 1500); }, { once: true });
+        })();
       `,
       type: 'text/javascript',
     },

@@ -1,37 +1,44 @@
 <script setup lang="ts">
-import Inputmask from 'inputmask'
-import { onMounted, ref } from 'vue'
+import { useId } from 'vue'
+
+defineOptions({ inheritAttrs: false })
+
+const props = withDefaults(defineProps<{
+  id?: string
+  label?: string
+  name?: string
+  placeholder?: string
+  autocomplete?: string
+}>(), {
+  label: 'Номер телефона',
+  name: 'phone',
+  placeholder: 'Номер телефона',
+  autocomplete: 'tel',
+})
 
 const phone = defineModel<string>()
-const input = ref<HTMLInputElement | null>(null)
-
-onMounted(() => {
-  if (input.value) {
-    Inputmask({
-      mask: '+7 (999) 999-99-99',
-      showMaskOnHover: false,
-      showMaskOnFocus: true,
-      placeholder: '_',
-      clearIncomplete: true,
-    }).mask(input.value)
-  }
-})
+const fallbackId = useId()
 </script>
 
 <template>
   <div class="w-full relative">
-    <!-- Иконка -->
     <div
+      aria-hidden="true"
       class="i-mdi:phone text-xl text-gray-400 transition-colors duration-300 left-4 top-1/2 absolute peer-focus:text-accent -translate-y-1/2"
     />
 
-    <!-- Инпут -->
+    <label :for="props.id || fallbackId" class="sr-only">{{ props.label }}</label>
     <input
-      ref="input"
+      :id="props.id || fallbackId"
       v-model="phone"
+      v-bind="$attrs"
+      :name="props.name"
+      :autocomplete="props.autocomplete"
+      :placeholder="props.placeholder"
       type="tel"
-      placeholder="Номер телефона"
-      class="peer text-lg text-textColor py-3 pl-12 pr-4 border border-concrete rounded-lg w-full transition-all duration-300 focus:outline-none hover:border-main focus:ring-2 focus:ring-main hover:shadow-md"
+      inputmode="tel"
+      pattern="\\+?[0-9\\s()\\-]{10,20}"
+      class="peer text-lg text-textColor py-3 pl-12 pr-4 border border-concrete rounded-lg w-full transition-[border-color,box-shadow] duration-300 focus:outline-none hover:border-main focus-visible:ring-2 focus-visible:ring-main hover:shadow-md"
     >
   </div>
 </template>

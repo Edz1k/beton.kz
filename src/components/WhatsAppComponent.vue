@@ -61,17 +61,15 @@ const whatsappUrl = computed(() =>
 
 <template>
   <div class="bottom-4 right-4 fixed z-50">
-    <!-- Кнопка -->
-    <div class="p-4 rounded-full bg-green-500 shadow-lg transition-all duration-300 relative hover:shadow-xl">
-      <a
-        target="_blank"
-        :href="whatsappUrl"
-        aria-label="Открыть чат в WhatsApp"
-        @click="trackWhatsAppClick"
-      >
-
-        <div class="i-mdi:whatsapp text-3xl text-white" />
-      </a>
-    </div>
+    <a
+      target="_blank"
+      rel="noopener"
+      :href="whatsappUrl"
+      class="p-4 rounded-full bg-green-500 flex shadow-lg transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2 hover:shadow-xl"
+      aria-label="Открыть чат в WhatsApp"
+      @click="trackWhatsAppClick"
+    >
+      <div class="i-mdi:whatsapp text-3xl text-white" aria-hidden="true" />
+    </a>
   </div>
 </template>

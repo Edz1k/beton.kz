@@ -7,15 +7,25 @@ const c = ref<number | null>(null)
 const d = ref<number | null>(null)
 const e = ref<number | null>(null)
 
+function isPositiveNumber(value: number | null): value is number {
+  return typeof value === 'number' && value > 0
+}
+
 const volume = computed(() => {
-  if (a.value && b.value && c.value && d.value && e.value) {
-    const height = c.value / 100
-    const width = d.value / 100
-    const totalLength = 2 * a.value + 3 * b.value + e.value
-    const result = totalLength * height * width
-    return result.toFixed(2)
-  }
-  return '0'
+  const lengthA = a.value
+  const lengthB = b.value
+  const heightC = c.value
+  const widthD = d.value
+  const lengthE = e.value
+
+  if (!isPositiveNumber(lengthA) || !isPositiveNumber(lengthB) || !isPositiveNumber(heightC) || !isPositiveNumber(widthD) || !isPositiveNumber(lengthE))
+    return '0'
+
+  const height = heightC / 100
+  const width = widthD / 100
+  const totalLength = 2 * lengthA + 3 * lengthB + lengthE
+  const result = totalLength * height * width
+  return result.toFixed(2)
 })
 </script>
 
@@ -30,28 +40,58 @@ const volume = computed(() => {
         <div class="gap-4 grid">
           <input
             v-model.number="a"
+            type="number"
+            name="foundation-variant-4-length-a"
+            aria-label="Длина ленты A в метрах"
+            min="0"
+            step="0.01"
+            inputmode="decimal"
             placeholder="Длина ленты A (м)"
-            class="p-3 border rounded-md shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-main"
+            class="p-3 border rounded-md shadow-sm transition-[border-color,box-shadow] focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
           >
           <input
             v-model.number="b"
+            type="number"
+            name="foundation-variant-4-length-b"
+            aria-label="Длина ленты B в метрах"
+            min="0"
+            step="0.01"
+            inputmode="decimal"
             placeholder="Длина ленты B (м)"
-            class="p-3 border rounded-md shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-main"
+            class="p-3 border rounded-md shadow-sm transition-[border-color,box-shadow] focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
           >
           <input
             v-model.number="c"
+            type="number"
+            name="foundation-variant-4-height-c"
+            aria-label="Высота ленты C в сантиметрах"
+            min="0"
+            step="1"
+            inputmode="decimal"
             placeholder="Высота ленты C (см)"
-            class="p-3 border rounded-md shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-main"
+            class="p-3 border rounded-md shadow-sm transition-[border-color,box-shadow] focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
           >
           <input
             v-model.number="d"
+            type="number"
+            name="foundation-variant-4-width-d"
+            aria-label="Ширина ленты D в сантиметрах"
+            min="0"
+            step="1"
+            inputmode="decimal"
             placeholder="Ширина ленты D (см)"
-            class="p-3 border rounded-md shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-main"
+            class="p-3 border rounded-md shadow-sm transition-[border-color,box-shadow] focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
           >
           <input
             v-model.number="e"
+            type="number"
+            name="foundation-variant-4-length-e"
+            aria-label="Длина ленты E в метрах"
+            min="0"
+            step="0.01"
+            inputmode="decimal"
             placeholder="Длина ленты E (м)"
-            class="p-3 border rounded-md shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-main"
+            class="p-3 border rounded-md shadow-sm transition-[border-color,box-shadow] focus:outline-none focus-visible:ring-2 focus-visible:ring-main"
           >
         </div>
         <p class="text-lg text-gray-900 font-semibold">
@@ -64,6 +104,9 @@ const volume = computed(() => {
         <img
           src="https://optim.tildacdn.pro/tild3033-6163-4134-b939-326262303834/-/resize/720x/-/format/webp/4.jpg.webp"
           alt="Ленточный фундамент с внутренним элементом"
+          width="720"
+          height="480"
+          loading="lazy"
           class="h-full max-w-full object-cover"
         >
       </div>
