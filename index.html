@@ -13,6 +13,24 @@
       ;(function () {
         if (location.hostname !== 'mg-beton.kz') return
 
+        // Google tag (GA4 + Google Ads) на всех страницах.
+        // Заглушка gtag создаётся сразу, чтобы клики по звонку/WhatsApp
+        // попадали в dataLayer даже до загрузки библиотеки.
+        window.dataLayer = window.dataLayer || []
+        window.gtag = function () {
+          window.dataLayer.push(arguments)
+        }
+        gtag('js', new Date())
+        gtag('config', 'G-EK35CW4WFV')
+        gtag('config', 'AW-17169847962')
+
+        function loadGtag() {
+          var script = document.createElement('script')
+          script.async = true
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-EK35CW4WFV'
+          document.head.appendChild(script)
+        }
+
         window.ym =
           window.ym ||
           function () {
@@ -33,6 +51,16 @@
             webvisor: true,
           })
         }
+
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, { timeout: 3000 })
+        else
+          window.addEventListener(
+            'load',
+            function () {
+              setTimeout(loadGtag, 1500)
+            },
+            { once: true },
+          )
 
         if ('requestIdleCallback' in window) requestIdleCallback(loadMetrika, { timeout: 3500 })
         else

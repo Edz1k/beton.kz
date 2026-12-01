@@ -22,7 +22,7 @@ async function handleSend() {
 
   // Отправка события в Google Analytics
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-    window.gtag('event', 'form_submit', {
+    window.gtag('event', 'submit_form', {
       event_category: 'lead',
       event_label: 'Форма в футере',
       value: 1,

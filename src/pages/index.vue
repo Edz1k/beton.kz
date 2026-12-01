@@ -24,36 +24,6 @@ useHead({
       fetchpriority: 'high',
     },
   ],
-  script: [
-    {
-      innerHTML: `
-        (function () {
-          if (location.hostname !== 'mg-beton.kz')
-            return;
-
-          window.dataLayer = window.dataLayer || [];
-          window.gtag = function(){ dataLayer.push(arguments); };
-
-          function loadGtag() {
-            var script = document.createElement('script');
-            script.async = true;
-            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-EK35CW4WFV';
-            document.head.appendChild(script);
-
-            gtag('js', new Date());
-            gtag('config', 'G-EK35CW4WFV', { page_path: window.location.pathname });
-            gtag('config', 'AW-17169847962');
-          }
-
-          if ('requestIdleCallback' in window)
-            requestIdleCallback(loadGtag, { timeout: 3000 });
-          else
-            window.addEventListener('load', function () { setTimeout(loadGtag, 1500); }, { once: true });
-        })();
-      `,
-      type: 'text/javascript',
-    },
-  ],
 })
 
 useSeoMeta({
