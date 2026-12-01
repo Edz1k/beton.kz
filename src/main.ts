@@ -59,12 +59,15 @@ export async function includedRoutes(paths: string[]) {
     && path !== '/articles/category'
     && path !== '/articles/category/:category'
     && path !== '/beton/:grade'
-    && path !== '/keramzit/:slug',
+    && path !== '/keramzit/:slug'
+    && !path.includes(':path'),
   )
 
   return Array.from(
     new Set([
       ...filteredPaths,
+      // Отдельный prerender для Netlify: dist/404.html отдаётся с кодом 404
+      '/404',
       ...concreteGrades.map(item => `/beton/${item.slug}`),
       ...keramzitProducts.map(item => `/keramzit/${item.slug}`),
       ...articleRoutes,

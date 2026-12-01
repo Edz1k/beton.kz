@@ -60,11 +60,6 @@ if (product.value) {
         priceCurrency: 'KZT',
         availability: 'https://schema.org/InStock',
       },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        'ratingValue': '4.9',
-        'reviewCount': '96',
-      },
     }),
     defineBreadcrumb({
       itemListElement: [

@@ -22,7 +22,7 @@ export default defineConfig(({ command }) => ({
   ssgOptions: {
     onFinished() {
       generateSitemap({
-        exclude: ['/admin', '/private', '/beton'],
+        exclude: ['/admin', '/private', '/beton', '/404'],
         hostname: 'https://mg-beton.kz',
       })
     },

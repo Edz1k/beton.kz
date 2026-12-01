@@ -13,7 +13,10 @@ from = "/api/send-lead"
 to = "/.netlify/functions/send-lead"
 status = 200
 
+# Несуществующие адреса — настоящий 404, а не копия главной.
+# Netlify сначала отдаёт существующие файлы (keramzit.html и т.д.),
+# правило срабатывает только когда файла нет.
 [[redirects]]
 from = "/*"
-to = "/index.html"
-status = 200
+to = "/404.html"
+status = 404
