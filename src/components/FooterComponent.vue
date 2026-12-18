@@ -31,6 +31,11 @@
             </RouterLink>
           </li>
           <li class="hover:underline">
+            <RouterLink to="/monolith">
+              Monolith — аукцион бетона
+            </RouterLink>
+          </li>
+          <li class="hover:underline">
             <RouterLink to="/contacts">
               Контакты
             </RouterLink>
