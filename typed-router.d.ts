@@ -27,6 +27,7 @@ declare module 'vue-router/auto-routes' {
     '/contacts': RouteRecordInfo<'/contacts', '/contacts', Record<never, never>, Record<never, never>>,
     '/keramzit/': RouteRecordInfo<'/keramzit/', '/keramzit', Record<never, never>, Record<never, never>>,
     '/keramzit/[slug]': RouteRecordInfo<'/keramzit/[slug]', '/keramzit/:slug', { slug: ParamValue<true> }, { slug: ParamValue<false> }>,
+    '/monolith': RouteRecordInfo<'/monolith', '/monolith', Record<never, never>, Record<never, never>>,
     '/services': RouteRecordInfo<'/services', '/services', Record<never, never>, Record<never, never>>,
   }
 }
