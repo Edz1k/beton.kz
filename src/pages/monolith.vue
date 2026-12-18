@@ -98,8 +98,8 @@ const plant = [
           </p>
           <div class="mt-6 flex gap-4 items-center">
             <img src="/monolith/icon.png" alt="" width="72" height="72" class="rounded-2xl h-14 w-14 ring-1 ring-white/20 shadow-lg sm:h-18 sm:w-18">
-            <h1 class="text-6xl leading-none tracking-tight font-extrabold lg:text-8xl sm:text-7xl">
-              Mono<span class="text-[#f46d02]">lith</span>
+            <h1 class="text-6xl leading-none tracking-tight font-extrabold whitespace-nowrap lg:text-8xl sm:text-7xl">
+              Monolith<span class="ml-[0.04em] bg-[#f46d02] size-[0.18em] inline-block" aria-hidden="true" />
             </h1>
           </div>
           <p class="text-2xl leading-snug font-semibold mt-6 max-w-xl text-balance sm:text-3xl">
