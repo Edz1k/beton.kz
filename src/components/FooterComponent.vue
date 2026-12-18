@@ -32,7 +32,7 @@
           </li>
           <li class="hover:underline">
             <RouterLink to="/monolith">
-              Monolith — аукцион бетона
+              Monolith — бетон по лучшей цене
             </RouterLink>
           </li>
           <li class="hover:underline">

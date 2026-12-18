@@ -6,7 +6,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 defineOptions({ name: 'MonolithPage' })
 
 useSeoMeta({
-  title: 'Monolith — аукцион бетона в Алматы от MG Бетон',
+  title: 'Monolith — бетон по лучшей цене в Алматы от MG Бетон',
   description: 'Monolith — приложение, где бетонные заводы Алматы соревнуются за ваш заказ. Закрытые предложения под ключ с доставкой и насосом, оплата при получении.',
   ogTitle: 'Monolith — заводы соревнуются за ваш заказ бетона',
   ogDescription: 'Опишите заказ — заводы пришлют закрытые цены под ключ. Проект команды MG Бетон.',
@@ -17,8 +17,8 @@ useSeoMeta({
 
 useSchemaOrg([
   defineWebPage({
-    name: 'Monolith — аукцион бетона от MG Бетон',
-    description: 'Приложение для заказа бетона через закрытые торги между заводами Алматы.',
+    name: 'Monolith — бетон по лучшей цене от MG Бетон',
+    description: 'Приложение для заказа бетона: заводы Алматы присылают закрытые цены, вы выбираете лучшую.',
     url: 'https://mg-beton.kz/monolith',
   }),
 ])
@@ -26,7 +26,7 @@ useSchemaOrg([
 const WHATSAPP = '77751442023'
 const plantLink = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Здравствуйте! Хотим подключить наш завод к Monolith.')}`
 
-/* ── Демо торгов: предложения появляются по одному, лучшая цена поднимается наверх ── */
+/* ── Демо заявки: предложения появляются по одному, лучшая цена поднимается наверх ── */
 const demoBids = [
   { plant: 'Завод А', km: 12.4, rating: 4.7, total: 268000 },
   { plant: 'Завод Б', km: 6.1, rating: 4.9, total: 259500 },
@@ -76,7 +76,7 @@ const customer = [
 ]
 const plant = [
   'Заявки рядом с заводом без затрат на рекламу',
-  'Push о новом аукционе и ставка в пару касаний',
+  'Push о новой заявке и ставка в пару касаний',
   'Цену назначаете вы — 0% комиссии на старте',
   'Маршрут к заказчику в 2ГИС одним касанием',
 ]
@@ -103,7 +103,7 @@ const plant = [
             </h1>
           </div>
           <p class="text-2xl leading-snug font-semibold mt-6 max-w-xl text-balance sm:text-3xl">
-            Аукцион бетона, где заводы Алматы соревнуются за ваш заказ
+            Заводы Алматы соревнуются ценой за ваш заказ бетона
           </p>
           <p class="text-lg text-white/70 mt-4 max-w-lg">
             Вы описываете, сколько и куда нужно бетона. Заводы присылают закрытые цены под ключ. Вы выбираете лучшую — и платите при получении.
@@ -140,21 +140,21 @@ const plant = [
       </div>
     </section>
 
-    <!-- ═══ Демо торгов ═══ -->
+    <!-- ═══ Демо заявки ═══ -->
     <section class="py-20 bg-gray-50 lg:py-28">
       <div class="mx-auto px-4 gap-12 grid items-center container lg:grid-cols-2">
         <FadeUp>
           <p class="text-sm text-[#f46d02] tracking-wider font-semibold uppercase">
-            Как выглядят торги
+            Как приходят цены
           </p>
           <h2 class="text-3xl text-[#023252] tracking-tight font-extrabold mt-3 text-balance sm:text-4xl">
             Цены падают, пока вы занимаетесь своими делами
           </h2>
           <p class="text-lg text-gray-600 mt-4">
-            Заводы видят только, сколько конкурентов уже откликнулось, но не их цены. Чтобы выиграть заказ, им выгодно предложить меньше. Выбрать можно в любой момент, не дожидаясь конца торгов.
+            Заводы видят только, сколько конкурентов уже откликнулось, но не их цены. Чтобы выиграть заказ, им выгодно предложить меньше. Выбрать можно в любой момент, не дожидаясь конца приёма цен.
           </p>
           <dl class="mt-8 gap-4 grid grid-cols-3">
-            <div v-for="s in [{ k: '0 ₸', v: 'для заказчика' }, { k: '15 мин–4 ч', v: 'длительность торгов' }, { k: 'М100–М500', v: 'все марки' }]" :key="s.v" class="p-4 border border-gray-200 rounded-2xl bg-white">
+            <div v-for="s in [{ k: '0 ₸', v: 'для заказчика' }, { k: '15 мин–4 ч', v: 'на сбор цен' }, { k: 'М100–М500', v: 'все марки' }]" :key="s.v" class="p-4 border border-gray-200 rounded-2xl bg-white">
               <dd class="text-xl text-[#023252] font-extrabold sm:text-2xl">
                 {{ s.k }}
               </dd>
@@ -170,7 +170,7 @@ const plant = [
             <div class="text-white p-5 rounded-3xl bg-[#023252]">
               <div class="flex items-center justify-between">
                 <span class="text-sm text-white/70">Заявка №23</span>
-                <span class="text-xs text-[#023252] font-semibold px-2.5 py-1 rounded-full bg-white">Идут торги</span>
+                <span class="text-xs text-[#023252] font-semibold px-2.5 py-1 rounded-full bg-white">Приём цен</span>
               </div>
               <p class="text-3xl font-extrabold mt-3">
                 М250 · 8 м³
@@ -287,7 +287,7 @@ const plant = [
           </a>
           <div class="mt-auto pt-10 flex gap-4 justify-center relative">
             <div class="phone w-40 translate-y-8 sm:w-48">
-              <img src="/monolith/plant-feed.webp" alt="Лента аукционов для завода" width="600" height="1304" loading="lazy">
+              <img src="/monolith/plant-feed.webp" alt="Лента заявок для завода" width="600" height="1304" loading="lazy">
             </div>
             <div class="phone w-40 translate-y-16 sm:w-48">
               <img src="/monolith/plant-bid.webp" alt="Форма ставки завода" width="600" height="1304" loading="lazy">
